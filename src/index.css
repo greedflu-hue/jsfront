@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/sarabun/400.css";
+@import "@fontsource/sarabun/500.css";
+@import "@fontsource/sarabun/600.css";
+@import "@fontsource/sarabun/700.css";
+@import "@fontsource/sarabun/800.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    /* Nunito covers Latin text; it has no Thai glyphs, so the browser
+       falls through to Sarabun per-character for Thai text — no need
+       to detect language, each glyph just renders from whichever font
+       actually contains it. */
+    --font-sans: 'Nunito Variable', 'Sarabun', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(0.992 0.012 254.604);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.546 0.245 262.881);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.623 0.214 259.815);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.97 0.014 254.604);
+    --sidebar-foreground: oklch(0.205 0 0);
+    --sidebar-primary: oklch(0.546 0.245 262.881);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.932 0.032 255.585);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.906 0.02 254);
+    --sidebar-ring: oklch(0.623 0.214 259.815);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.623 0.214 259.815);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.707 0.165 254.624);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.546 0.245 262.881);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.707 0.165 254.624);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.707 0.165 254.624);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* Hover micro-animations (icon rotate/nudge, card lift) are decorative —
+   drop them for people who've asked their OS for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Freeze a wide table's first column while it scrolls sideways (mostly a
+   phone thing). Row tints are translucent (bg-muted/50 stripes, hover,
+   brand-group tints), so a sticky cell can't just use its row's colour —
+   scrolled cells would show through. Instead it stacks an opaque card layer
+   (::before) under a copy of whatever tint the row has (::after inherits
+   it), so any row colour works without listing them. Same right divider as
+   Monthly Report's hand-built sticky column. */
+@layer components {
+  .sticky-first-col > :is(thead, tbody) > tr > :first-child {
+    background-color: inherit;
+  }
+}
+@layer utilities {
+  .sticky-first-col > :is(thead, tbody) > tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: inset -1px 0 0 color-mix(in oklab, var(--color-border) 60%, transparent);
+  }
+  .sticky-first-col > :is(thead, tbody) > tr > :first-child::before,
+  .sticky-first-col > :is(thead, tbody) > tr > :first-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .sticky-first-col > :is(thead, tbody) > tr > :first-child::before {
+    background-color: var(--color-card);
+  }
+  .sticky-first-col > :is(thead, tbody) > tr > :first-child::after {
+    background-color: inherit;
+  }
+  /* A full-width group header (one colSpan cell) can't stick — it's as wide
+     as the table — so freeze its content instead, or the date label scrolls
+     off to the left. */
+  .sticky-first-col > tbody > tr > td[colspan]:first-child > * {
+    position: sticky;
+    left: 1rem;
+    width: fit-content;
+  }
+  /* Table scroll wrappers measure their own visible width, so a
+     TableEmptyRow can size itself to what's on screen (100cqw) and stay
+     centred there while the table behind it is wider than the phone. */
+  :is(.overflow-auto, .overflow-x-auto):has(> table) {
+    container-type: inline-size;
+  }
+  /* Outranks the sticky-first-col group-header rule above (left: 1rem, fit-content). */
+  table > tbody > tr > td[colspan]:first-child > .table-empty {
+    position: sticky;
+    left: 0;
+    width: 100cqw;
+    max-width: 100%;
+  }
+}
+
+/* Gentle bob for empty-state icons (TableEmptyRow). */
+@theme {
+    --animate-float: float 3s ease-in-out infinite;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+}
+
+/* Self-drawing check mark (SuccessCheck): stroke draws from 0 to full. */
+@theme {
+    --animate-draw: draw 0.6s ease-out 0.15s both;
+
+    @keyframes draw {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+}
+
+/* Sign-in callback: bar that fills left→right while we hold on the
+   success screen (duration set inline to match the redirect delay), and
+   a head-shake for the failure icon. */
+@theme {
+    --animate-fill-x: fill-x 1s linear both;
+    --animate-head-shake: head-shake 0.55s ease-in-out 0.15s both;
+    --animate-wave: wave 1.2s ease-in-out 0.3s both;
+
+    @keyframes fill-x {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
+    @keyframes wave {
+        0%, 100% { transform: rotate(0); }
+        15%, 45% { transform: rotate(18deg); }
+        30%, 60% { transform: rotate(-10deg); }
+    }
+    @keyframes head-shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px) rotate(-6deg); }
+        40% { transform: translateX(5px) rotate(5deg); }
+        60% { transform: translateX(-3px) rotate(-3deg); }
+        80% { transform: translateX(2px) rotate(1deg); }
+    }
+}
+
+/* Playful extras (see shared/lib/fun.ts). Every user adds motion-reduce:animate-none. */
+@theme {
+    /* KPI figure that jumped up a lot — springs once when the count-up lands. */
+    --animate-boing: boing 0.7s cubic-bezier(.3,1.6,.5,1) both;
+    /* KPI figure that dropped a lot — sags down and tilts, a bit sad. */
+    --animate-droop: droop 1.2s ease-in-out both;
+    /* On Air badge — a neon sign outside a bar, with the odd flicker. */
+    --animate-neon: neon 3.2s linear infinite;
+    /* Sidebar logo after 7 clicks. */
+    --animate-spin-pop: spin-pop 0.7s cubic-bezier(.3,1.4,.5,1) both;
+    /* Coming soon page — the worker's hammer knocking away. */
+    --animate-hammer: hammer 0.9s ease-in-out infinite;
+    /* Data Import mascot — chewing a file, and the burp floating off when full. */
+    --animate-chew: chew 0.35s ease-in-out infinite;
+    --animate-burp: burp 1.6s ease-out 0.4s both;
+    /* Small side-to-side sway (empty-state sloth, peeking monkey). */
+    --animate-sway: sway 2.4s ease-in-out infinite;
+
+    @keyframes boing {
+        0% { transform: scale(1); }
+        30% { transform: scale(1.22) translateY(-3px); }
+        55% { transform: scale(0.94); }
+        75% { transform: scale(1.06); }
+        100% { transform: scale(1); }
+    }
+    @keyframes droop {
+        0% { transform: translateY(0) rotate(0); }
+        60% { transform: translateY(3px) rotate(-3deg); }
+        100% { transform: translateY(2px) rotate(-2deg); }
+    }
+    @keyframes neon {
+        0%, 18%, 21%, 60%, 63%, 100% {
+            opacity: 1;
+            text-shadow: 0 0 4px rgb(239 68 68 / 0.9), 0 0 10px rgb(239 68 68 / 0.6);
+            box-shadow: 0 0 6px rgb(239 68 68 / 0.45), inset 0 0 4px rgb(239 68 68 / 0.25);
+        }
+        19%, 61% { opacity: 0.45; text-shadow: none; box-shadow: none; }
+        20%, 62% { opacity: 0.8; }
+    }
+    @keyframes spin-pop {
+        0% { transform: rotate(0) scale(1); }
+        60% { transform: rotate(540deg) scale(0.6); }
+        100% { transform: rotate(720deg) scale(1); }
+    }
+    @keyframes hammer {
+        0%, 100% { transform: rotate(-35deg); }
+        45% { transform: rotate(25deg); }
+        55% { transform: rotate(20deg); }
+    }
+    @keyframes chew {
+        0%, 100% { transform: scale(1, 1); }
+        50% { transform: scale(1.12, 0.86); }
+    }
+    @keyframes burp {
+        0% { opacity: 0; transform: translateY(4px) scale(0.8); }
+        25% { opacity: 1; transform: translateY(0) scale(1.1); }
+        100% { opacity: 0; transform: translateY(-14px) scale(1); }
+    }
+    @keyframes sway {
+        0%, 100% { transform: rotate(-6deg); }
+        50% { transform: rotate(6deg); }
+    }
+}
+
+/* Konami code: the whole app goes handwriting for 10 seconds. */
+html.konami-mode body,
+html.konami-mode body * {
+    font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Sarabun", cursive !important;
+}
+
+/* Table rows fade in as they mount — skeleton → real data, a new page of
+   results, a new filter. One quick fade for the whole set, no stagger.
+   In the base layer so a row's own animate-* utility (e.g. a brand group
+   opening) still wins. Scoped to <main> so popover calendars don't fade. */
+@layer base {
+    main tbody > tr {
+        animation: row-fade-in 0.2s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        main tbody > tr {
+            animation: none;
+        }
+    }
+}
+
+@keyframes row-fade-in {
+    from {
+        opacity: 0;
+    }
+}
