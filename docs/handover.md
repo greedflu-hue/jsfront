@@ -56,7 +56,14 @@ pnpm dev               # http://localhost:5175
 - ต้องรัน backend `jsw-sales-ops/core` (port 4000) และ Django auth (port 8000) ด้วย ไม่งั้นหน้าเว็บจะ login ไม่ได้ / ไม่มีข้อมูล
 - คำสั่งอื่น: `pnpm build` (type-check + build), `pnpm lint` (Oxlint), `pnpm preview`
 - **ยังไม่มีเทสต์อัตโนมัติ** ทุกการแก้ต้องเปิดเช็กในเบราว์เซอร์เอง และควรรัน `npx tsc -b` + `pnpm lint` ก่อน commit
-- ยังไม่มี config สำหรับ deploy (ไม่มี Dockerfile / CI) ใน repo นี้
+
+### Deploy บน Vercel
+
+- `vercel.json` ใช้ Vite preset, สั่ง `pnpm build`, เผยแพร่ `dist/client` และ rewrite ทุก route ไป `/_shell.html` ซึ่งเป็น static shell ของ TanStack Start SPA
+- ตั้งค่า `VITE_*` ใน Vercel (แยก Preview/Production ตามต้องการ) ก่อน build เพราะค่าถูกฝังใน client bundle — ห้ามใส่ secret
+- ใช้ URL แบบ HTTPS ที่เข้าถึงได้จากอินเทอร์เน็ตแทน `localhost` สำหรับ API และ Django auth; backend ต้องอนุญาต origin ของ Vercel ผ่าน CORS/cookie policy
+- ตั้ง `VITE_OAUTH_REDIRECT_URI` เป็น `https://<deployment-domain>/auth/callback` และลงทะเบียน URI เดียวกันใน Django OAuth client
+- เปิด `VITE_AUTH_ENABLED=true` เมื่อกำหนด OAuth endpoints, client ID, registration/password endpoints และ `VITE_API_BASE_URL` ครบแล้วเท่านั้น
 
 ### Environment variables
 
