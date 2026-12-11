@@ -179,7 +179,7 @@ Login ด้วยอีเมล/รหัสผ่านในหน้า `/l
 - **Official Live / Affiliate Live** มีโหมด Table / Dashboard รายละเอียด Dashboard อยู่ใน `docs/official-live-dashboard.md`
 - **Pagination ฝั่ง server:** Daily Sales, Content Graphic, Promotion Campaigns, KOL Management, User Management ส่ง `page`/`limit` ไป API (`useServerPagination`) ส่วน Official/Affiliate Live โหลดทีละแบรนด์ทีละเดือนตอนกางกลุ่ม (`BrandMonthSection`)
 - **Topbar:** คำทักทายตามช่วงเวลา + avatar เป็นปุ่มเดียวกัน เปิดเมนูบัญชี หน้า Dashboard มี pill "Today: N lives · N promotions" ลิงก์ไป Today's Focus
-- **โหลดโค้ดของหน้า:** แต่ละหน้าแยกเป็นไฟล์ของตัวเอง (autoCodeSplitting ของ TanStack Start) — `PreloadRouteChunks` (`src/app/ui/`) โหลดโค้ดทุกหน้าล่วงหน้าตอนเครื่องว่างหลังล็อกอิน (โค้ดอย่างเดียว ไม่ยิง API), hover ลิงก์ก็ preload เช่นกัน (`defaultPreload: "intent"` ใน `src/app/router.tsx`) ถ้าคลิกก่อนโค้ดมาถึงจะเห็น `RoutePending` (skeleton กลาง ๆ) แทนหน้าเก่าค้าง
+- **โหลดโค้ดของหน้า:** ส่วน sidebar/topbar โหลดหลังยืนยันตัวตนแล้ว เพื่อไม่ให้หน้า Login โหลดโค้ด Dashboard โดยไม่จำเป็น; แต่ละหน้าแยกเป็นไฟล์ของตัวเอง (autoCodeSplitting ของ TanStack Start) — `PreloadRouteChunks` (`src/app/ui/`) โหลดโค้ดทุกหน้าล่วงหน้าตอนเครื่องว่างหลังล็อกอิน (โค้ดอย่างเดียว ไม่ยิง API), hover ลิงก์ก็ preload เช่นกัน (`defaultPreload: "intent"` ใน `src/app/router.tsx`) ถ้าคลิกก่อนโค้ดมาถึงจะเห็น `RoutePending` (skeleton กลาง ๆ) แทนหน้าเก่าค้าง
 - **Responsive:** รองรับมือถือแล้ว (15 ต.ค. 2026) — ต่ำกว่า 768px sidebar กลายเป็น drawer เปิดจากปุ่ม ☰ ตารางเลื่อนแนวนอนในการ์ด เช็กครบทุกหน้าที่ความกว้าง 375px แล้ว
 
 ---
@@ -304,7 +304,7 @@ Login ด้วยอีเมล/รหัสผ่านในหน้า `/l
 | เครื่องหมายถูกวาดตัวเองเมื่อ import สำเร็จทุกไฟล์ | Data Import | `SuccessCheck` (`shared/ui/success-check.tsx`), keyframe `draw` ใน `index.css` |
 | ไอคอนใน empty state ลอยขึ้นลง | `TableEmptyRow` | keyframe `float` ใน `index.css` |
 | การ์ดยืด/หดตอนสลับ Login ⇄ Register (โลโก้กับพื้นหลังอยู่กับที่) | Login, Register, callback | `AuthLayout` (`app/ui/auth-layout.tsx`) ใช้ `AutoHeight` + `FadeIn` |
-| หลังล็อกอิน: จุดเด้ง → เครื่องหมายถูก + "Welcome back, ชื่อ 👋" + แถบเต็มใน 1.3 วิ แล้วเข้าแอป / ผิดพลาด: กากบาทส่ายหัว | `/auth/callback` | `auth.callback.tsx` (`SUCCESS_HOLD_MS`), `FinishingSignIn` (`app/ui/`), keyframe `fill-x`, `wave`, `head-shake` |
+| หลังล็อกอิน: จุดเด้ง → เครื่องหมายถูก + "Welcome back, ชื่อ 👋" + แถบเต็มใน 0.4 วิ แล้วเข้าแอป / ผิดพลาด: กากบาทส่ายหัว | `/auth/callback` | `auth.callback.tsx` (`SUCCESS_HOLD_MS`), `FinishingSignIn` (`app/ui/`), keyframe `fill-x`, `wave`, `head-shake` |
 
 ### ลูกเล่นกวน ๆ / easter egg
 

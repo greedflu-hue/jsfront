@@ -15,10 +15,8 @@ export const Route = createFileRoute("/auth/callback")({
   pendingComponent: FinishingSignIn,
 })
 
-// How long the "Welcome back" screen stays up before entering the app —
-// long enough for the check mark to draw and the bar to fill. Reduced
-// motion skips the show and goes straight in.
-const SUCCESS_HOLD_MS = 1300
+// Reduced motion skips the success animation and goes straight in.
+const SUCCESS_HOLD_MS = 400
 const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
 
 function AuthCallbackPage() {
@@ -88,15 +86,15 @@ function AuthCallbackPage() {
   if (signedIn) {
     return (
       <div className="mt-6 flex flex-col items-center text-center">
-        <SuccessCheck className="size-14" />
-        <p className="mt-4 text-sm font-semibold text-foreground animate-in fade-in slide-in-from-bottom-1 duration-500 motion-reduce:animate-none">
+        <SuccessCheck className="size-14 [&_path]:[animation-duration:200ms] [&_path]:[animation-delay:0ms]" />
+        <p className="mt-4 text-sm font-semibold text-foreground animate-in fade-in slide-in-from-bottom-1 duration-200 motion-reduce:animate-none">
           Welcome back
           {firstName && (
             <span className="animate-in fade-in duration-300 motion-reduce:animate-none">, {firstName}</span>
           )}
           ! <span aria-hidden="true" className="inline-block origin-[70%_70%] animate-wave motion-reduce:animate-none">👋</span>
         </p>
-        <p className="mt-1 text-xs text-muted-foreground animate-in fade-in duration-500 delay-150 motion-reduce:animate-none">
+        <p className="mt-1 text-xs text-muted-foreground animate-in fade-in duration-200 motion-reduce:animate-none">
           Taking you in…
         </p>
         {/* Fills over the same time we wait before redirecting. */}
